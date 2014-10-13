@@ -1,3 +1,5 @@
+# Tabulator: unix shell command line tools for delimited data files with header #
+
 ## Description and Features ##
 
 Project `Tabulator`is a set of Unix command line tools for quick and convenient batch processing of tabular text files (a.k.a., _tab-delimited,_ _csv,_ or _flat file_ format). We assume rows constitute records, split into a fixed number of columns; the first line signifies a header specifying the column names.
