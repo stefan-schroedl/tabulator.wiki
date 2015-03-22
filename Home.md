@@ -144,6 +144,58 @@ and `tbljoin −lrn’?’ file1 file2` gives
          zorro,desert road,5,?
 </pre>
 
+## tblsort ##
+
+Interface for unix `sort` command. 
+
+Example:
+
+Suppose `file` is
+<pre>
+         string_col,int_col,float_col
+         b,0,1.43634633463252
+         ab,123346646,13.4E04
+         d,123346646,13.4E04
+         aa,2323232,-1.2E-3
+</pre>
+
+Then `tblsort -k'float_col/g,string_col/r' file` is equivalent to a sort key specification `sort -k3g -k1r`; it generates:
+
+<pre>
+         string_col,int_col,float_col
+         aa,2323232,-1.2E-3
+         b,0,1.43634633463252
+         d,123346646,13.4E04
+         ab,123346646,13.4E04
+</pre>
+
+## tblcolumn ##
+
+Format data to make it better human-readable. Calls unix `column` command; additionally, numerical columns are reformatted and aligned.
+
+Example:
+
+Suppose `file` is
+<pre>
+         string_col,int_col,float_col
+         shrt,0,1.43634633463252
+         looooong striiiiiiiiiing,123346646,13.4E04
+         medium,2323232,-1.2E-3
+</pre>
+
+Then `tblcolumn file` generates:
+
+<pre>
+string_col                int_col___  float_col_
+shrt                               0        1.43635        
+looooong striiiiiiiiiing   123346646   134000.             
+medium                       2323232       -0.0012   
+</pre>
+
+## tblless ##
+
+Shortcut script: call `tblcolumn`, and page through its output.
+
 ## tblcmd ##
 
 Run any command (e.g., `sort`, `uniq`) on the body of file, keep the header. Column name and delimiter substitution is supported on command line arguments.
